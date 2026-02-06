@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UK Wesley Contact Form</title>
+  <title>UK Wesley Contact</title>
 
   <style>
     body {
@@ -23,12 +23,19 @@
     }
 
     h2 {
-      margin-top: 0;
+      margin: 0 0 6px;
       font-size: 22px;
     }
 
+    .subhead {
+      margin: 0 0 14px;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
     .section {
-      margin-top: 24px;
+      margin-top: 22px;
       padding-top: 16px;
       border-top: 1px solid #eee;
     }
@@ -54,6 +61,11 @@
       font-size: 14px;
       border-radius: 10px;
       border: 1px solid #d5d5d5;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #999;
     }
 
     textarea {
@@ -71,8 +83,15 @@
       margin-left: 4px;
     }
 
-    button {
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
       margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    button {
       padding: 12px 18px;
       font-size: 15px;
       border-radius: 12px;
@@ -82,16 +101,54 @@
       color: #fff;
     }
 
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
     .note {
       font-size: 12px;
       color: #666;
       margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .status {
+      margin-top: 14px;
+      display: none;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .status.success {
+      display: block;
+      background: #ecfff1;
+      border-color: #bfe9c7;
+      color: #0b4b1c;
+    }
+
+    .status.error {
+      display: block;
+      background: #fff2f2;
+      border-color: #f0b3b3;
+      color: #7a0b0b;
+    }
+
+    /* Honeypot: hidden field (bots fill it, humans don’t) */
+    .hp {
+      position: absolute;
+      left: -5000px;
+      top: -5000px;
+      height: 0;
+      width: 0;
+      overflow: hidden;
     }
 
     @media (max-width: 700px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+      .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -99,8 +156,25 @@
 <body>
   <div class="card">
     <h2>Connect with UK Wesley</h2>
+    <p class="subhead">
+      Fill out the form below and we’ll get back to you soon.
+    </p>
 
-    <form id="ukWesleyForm">
+    <!-- Hidden iframe (avoids CORS issues from GitHub Pages to Apps Script) -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+    <div id="status" class="status"></div>
+
+    <form id="ukWesleyForm"
+          method="POST"
+          target="hidden_iframe"
+          action="https://script.google.com/macros/s/AKfycbzVHFTOCgOJq5IgsQPP0aasRjvbOkku57e5NbghcFtD2JvaiSoyuI0BWnCgAnbaPO3kjQ/exec">
+
+      <!-- Honeypot (leave empty) -->
+      <div class="hp" aria-hidden="true">
+        <label>Leave this field empty</label>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" />
+      </div>
 
       <!-- YOUR INFO -->
       <div class="section">
@@ -108,17 +182,17 @@
         <div class="grid">
           <div>
             <label>First Name <span class="req">(required)</span></label>
-            <input name="firstName" required />
+            <input name="firstName" required autocomplete="given-name" />
           </div>
 
           <div>
             <label>Last Name <span class="req">(required)</span></label>
-            <input name="lastName" required />
+            <input name="lastName" required autocomplete="family-name" />
           </div>
 
           <div class="full">
             <label>Your Email Address <span class="req">(required)</span></label>
-            <input type="email" name="email" required />
+            <input type="email" name="email" required autocomplete="email" />
           </div>
         </div>
       </div>
@@ -130,37 +204,37 @@
 
           <div class="full">
             <label>Country</label>
-            <input name="country" value="United States" />
+            <input name="country" value="United States" autocomplete="country-name" />
           </div>
 
           <div class="full">
             <label>Address Line 1 <span class="req">(required)</span></label>
-            <input name="address1" required />
+            <input name="address1" required autocomplete="address-line1" />
           </div>
 
           <div class="full">
             <label>Address Line 2</label>
-            <input name="address2" />
+            <input name="address2" autocomplete="address-line2" />
           </div>
 
           <div>
             <label>City <span class="req">(required)</span></label>
-            <input name="city" required />
+            <input name="city" required autocomplete="address-level2" />
           </div>
 
           <div>
             <label>State <span class="req">(required)</span></label>
-            <input name="state" required />
+            <input name="state" required autocomplete="address-level1" />
           </div>
 
           <div>
             <label>Zip <span class="req">(required)</span></label>
-            <input name="zip" required />
+            <input name="zip" required autocomplete="postal-code" />
           </div>
 
           <div class="full">
             <label>Message</label>
-            <textarea name="message"></textarea>
+            <textarea name="message" placeholder="How can we help?"></textarea>
           </div>
         </div>
       </div>
@@ -171,43 +245,92 @@
         <div class="grid">
           <div>
             <label>First Name</label>
-            <input name="studentFirstName" />
+            <input name="studentFirstName" autocomplete="off" />
           </div>
 
           <div>
             <label>Last Name</label>
-            <input name="studentLastName" />
+            <input name="studentLastName" autocomplete="off" />
           </div>
 
           <div class="full">
             <label>Email of Student</label>
-            <input type="email" name="studentEmail" />
+            <input type="email" name="studentEmail" autocomplete="off" />
           </div>
 
           <div class="full">
             <label>Phone Number of Student</label>
-            <input type="tel" name="studentPhone" />
+            <input type="tel" name="studentPhone" autocomplete="tel" />
           </div>
         </div>
       </div>
 
       <!-- SUBMIT -->
       <div class="section">
-        <button type="submit">SUBMIT</button>
+        <div class="actions">
+          <button id="submitBtn" type="submit">SUBMIT</button>
+        </div>
         <div class="note">
-          This form will be submitted securely. You will not be added to a mailing list without consent.
+          Submissions are emailed to <strong>ukywesley@gmail.com</strong>.
         </div>
       </div>
-
     </form>
   </div>
 
   <script>
-    // TEMPORARY: prevent submission until backend is connected
-    document.getElementById("ukWesleyForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      alert("Form submitted (backend not connected yet).");
+    const form = document.getElementById("ukWesleyForm");
+    const iframe = document.getElementById("hidden_iframe");
+    const statusEl = document.getElementById("status");
+    const submitBtn = document.getElementById("submitBtn");
+
+    let pending = false;
+
+    function showStatus(kind, msg) {
+      statusEl.className = "status " + kind;
+      statusEl.textContent = msg;
+      statusEl.style.display = "block";
+    }
+
+    function clearStatus() {
+      statusEl.className = "status";
+      statusEl.textContent = "";
+      statusEl.style.display = "none";
+    }
+
+    form.addEventListener("submit", (e) => {
+      clearStatus();
+
+      // Honeypot check: if filled, treat as spam and block
+      const hp = form.querySelector('input[name="company"]');
+      if (hp && hp.value.trim() !== "") {
+        e.preventDefault();
+        showStatus("error", "Submission blocked.");
+        return;
+      }
+
+      pending = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting…";
     });
+
+    iframe.addEventListener("load", () => {
+      if (!pending) return;
+      pending = false;
+
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "SUBMIT";
+
+      showStatus("success", "✅ Submitted! Thank you — we received your message.");
+    });
+
+    // If something prevents the iframe from loading, restore button after 12 seconds
+    setInterval(() => {
+      if (!pending) return;
+      // soft fallback (won't interrupt normal success)
+      submitBtn.disabled = false;
+      submitBtn.textContent = "SUBMIT";
+    }, 12000);
   </script>
 </body>
 </html>
