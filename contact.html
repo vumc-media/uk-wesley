@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UK Wesley Contact Form</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #ffffff;
+      color: #111;
+    }
+
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      border: 1px solid #e5e5e5;
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .section {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 10px;
+      border: 1px solid #d5d5d5;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .req {
+      color: #b00020;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 12px 18px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: #111;
+      color: #fff;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Connect with UK Wesley</h2>
+
+    <form id="ukWesleyForm">
+
+      <!-- YOUR INFO -->
+      <div class="section">
+        <strong>Your Name</strong>
+        <div class="grid">
+          <div>
+            <label>First Name <span class="req">(required)</span></label>
+            <input name="firstName" required />
+          </div>
+
+          <div>
+            <label>Last Name <span class="req">(required)</span></label>
+            <input name="lastName" required />
+          </div>
+
+          <div class="full">
+            <label>Your Email Address <span class="req">(required)</span></label>
+            <input type="email" name="email" required />
+          </div>
+        </div>
+      </div>
+
+      <!-- MAILING ADDRESS -->
+      <div class="section">
+        <strong>Receive USPS Mail: Please Provide Your Address Below</strong>
+        <div class="grid">
+
+          <div class="full">
+            <label>Country</label>
+            <input name="country" value="United States" />
+          </div>
+
+          <div class="full">
+            <label>Address Line 1 <span class="req">(required)</span></label>
+            <input name="address1" required />
+          </div>
+
+          <div class="full">
+            <label>Address Line 2</label>
+            <input name="address2" />
+          </div>
+
+          <div>
+            <label>City <span class="req">(required)</span></label>
+            <input name="city" required />
+          </div>
+
+          <div>
+            <label>State <span class="req">(required)</span></label>
+            <input name="state" required />
+          </div>
+
+          <div>
+            <label>Zip <span class="req">(required)</span></label>
+            <input name="zip" required />
+          </div>
+
+          <div class="full">
+            <label>Message</label>
+            <textarea name="message"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT INFO -->
+      <div class="section">
+        <strong>Name of Student</strong>
+        <div class="grid">
+          <div>
+            <label>First Name</label>
+            <input name="studentFirstName" />
+          </div>
+
+          <div>
+            <label>Last Name</label>
+            <input name="studentLastName" />
+          </div>
+
+          <div class="full">
+            <label>Email of Student</label>
+            <input type="email" name="studentEmail" />
+          </div>
+
+          <div class="full">
+            <label>Phone Number of Student</label>
+            <input type="tel" name="studentPhone" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="section">
+        <button type="submit">SUBMIT</button>
+        <div class="note">
+          This form will be submitted securely. You will not be added to a mailing list without consent.
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    // TEMPORARY: prevent submission until backend is connected
+    document.getElementById("ukWesleyForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Form submitted (backend not connected yet).");
+    });
+  </script>
+</body>
+</html>
